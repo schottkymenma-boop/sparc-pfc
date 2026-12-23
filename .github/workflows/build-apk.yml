@@ -1,7 +1,8 @@
 name: Build Android APK
 on:
   workflow_dispatch:
-  push: { branches: [main] }
+  push:
+    branches: [main]
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -9,14 +10,16 @@ jobs:
       - uses: actions/checkout@v4
       - run: unzip -q project.zip -d work
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with:
+          node-version: 20
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
-      - uses: android-actions/setup-android@v3
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: yes | sdkmanager --licenses > /dev/null || true
       - run: cd work/sparc-pfc && npm install && npm test && npm run build && npx cap sync android
       - run: cd work/sparc-pfc/android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: SPARC-PFC-debug-apk
           path: work/sparc-pfc/android/app/build/outputs/apk/debug/app-debug.apk
-          
