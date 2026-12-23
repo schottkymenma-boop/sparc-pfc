@@ -23,3 +23,4 @@ jobs:
         with:
           name: SPARC-PFC-debug-apk
           path: work/sparc-pfc/android/app/build/outputs/apk/debug/app-debug.apk
+          
